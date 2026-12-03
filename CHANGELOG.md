@@ -62,6 +62,13 @@ review of v0.1.2 by Kevin Smith's Claude (points 1 to 3 accepted, point 4 taken 
 - **The seminar slides**: the second half of the talk of 3 November 2026 at DTU, as a PDF in
   `docs/seminar/`, linked from the README; CC BY 4.0 like the kit's texts, credit "Johannes
   Wildfeuer, DTU".
+- **An Elsevier article as a PDF through the Scopus key** (3 December 2026): three open-access
+  articles were added to Zotero by DOI and came without their file, because the open-access links
+  refused an automated download (an error 403, or a web page in place of the file). Elsevier's
+  article retrieval API returned all three in full with the key the Scopus connector already uses.
+  New in `kit/tools/literature-stack.md`, part 7: the call, a count of the pages before the file is
+  attached (what the API returns depends on what the key is entitled to; an article behind a
+  subscription is not tested), and a test. Guide 07 and the `literature-note` skill point to it.
 
 ## v0.1.2 (unreleased, 6 November 2026)
 

@@ -30,7 +30,7 @@ follows is the form in the author's setup, with Claude Code as the agent.
 | Agent connector | a **Zotero connector** (a Model Context Protocol, MCP, server; MCP is the standard by which a connector gives the agent its tools) | searches the library, reads an item's metadata and Zotero's full-text index of its PDF, adds items by DOI (digital object identifier, a paper's permanent name) and attaches open-access PDFs through Unpaywall |
 | Full text of pivotal papers | **MinerU** | turns a PDF into Markdown with formulas as LaTeX and tables as tables; on a computer without a graphics card it runs on the central processing unit (CPU) alone (`-b pipeline`), a few minutes per paper |
 | Claims and citation context | the **scite** connector | how later papers cite a claim (supporting, contrasting, mentioning), retraction and correction notices, excerpts of full texts |
-| Discovery and existence | a **Scopus** connector | systematic searches (`TITLE-ABS-KEY(...)`), existence checks, the papers that cite a paper; needs a key for Elsevier's application programming interface (API), usually through your institution |
+| Discovery and existence | a **Scopus** connector | systematic searches (`TITLE-ABS-KEY(...)`), existence checks, the papers that cite a paper; needs a key for Elsevier's application programming interface (API), usually through your institution; the same key fetches an Elsevier article as a PDF |
 | Reading across many papers (optional) | **NotebookLM**, through a connector | answers grounded in quotations across a set of sources, for comparing several papers at once |
 
 `kit/tools/literature-stack.md` has the setup steps and a test for each part.
@@ -38,7 +38,9 @@ follows is the form in the author's setup, with Claude Code as the agent.
 ## How they work together
 
 **Adding a paper.** The agent searches the library first, so nothing is added twice. It adds the
-paper by DOI, and the connector attaches the PDF where an open-access copy exists. An item without
+paper by DOI, and the connector attaches the PDF where an open-access copy exists. Where that copy
+refuses an automated download and the paper is Elsevier's, the agent fetches the PDF through
+Elsevier's article API with the Scopus key (`kit/tools/literature-stack.md`, part 7). An item without
 its PDF is not finished: the agent attaches it in the same pass, or lists the paper as one you fetch
 yourself through your institution. Then the literature note is created through the plugin, named
 by the key Better BibTeX generated. Use that generated key rather than one you choose: a key chosen

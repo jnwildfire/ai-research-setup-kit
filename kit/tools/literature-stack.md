@@ -89,6 +89,26 @@ subscriptions allow one; some work only from the institution's network.
 **Test:** search a known paper by its DOI (`DOI(<the doi>)`) and by a title search
 (`TITLE("<exact title>")`); both return the same record.
 
+**The same key fetches an Elsevier article as a PDF.** Elsevier's article retrieval API returns an
+article by its DOI without a browser. It is the route for the case where the Zotero connector of
+part 3 adds a paper but cannot attach its file, because the open-access link refuses an automated
+download (an error 403, or a web page in place of the file):
+
+    curl -sL -H "X-ELS-APIKey: $SCOPUS_API_KEY" -H "Accept: application/pdf" \
+      -o paper.pdf "https://api.elsevier.com/content/article/doi/<the doi>"
+
+Write the name of the environment variable that holds your key in place of `SCOPUS_API_KEY`. Then
+attach the file to the Zotero item, through your connector or by dragging it onto the item in
+Zotero. Count the pages before you attach it (`pdfinfo paper.pdf`, or open the file): what the API
+returns depends on what your key is entitled to, and a file shorter than the article is a preview,
+not the article. The author tested the call on 3 December 2026 on three open-access articles, two
+in an open-access journal and one in a subscription journal, and received each article in full. An
+article behind a subscription is not tested. The terms that came with your key say what you may
+fetch with it; read them before an agent fetches many articles.
+
+**Test:** fetch an open-access Elsevier article you know by its DOI. The PDF has as many pages as
+the article, and its first page shows the right title.
+
 ## 8. NotebookLM, optional
 
 For comparing several papers at once. A community connector signs in with your Google account
