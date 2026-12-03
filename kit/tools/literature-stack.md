@@ -102,9 +102,11 @@ attach the file to the Zotero item, through your connector or by dragging it ont
 Zotero. Count the pages before you attach it (`pdfinfo paper.pdf`, or open the file): what the API
 returns depends on what your key is entitled to, and a file shorter than the article is a preview,
 not the article. The author tested the call on 3 December 2026 on three open-access articles, two
-in an open-access journal and one in a subscription journal, and received each article in full. An
-article behind a subscription is not tested. The terms that came with your key say what you may
-fetch with it; read them before an agent fetches many articles.
+in an open-access journal and one in a subscription journal, and received each article in full. For
+an article behind a subscription, the same day, the call answered without an error and returned a
+PDF of one page out of six: the preview. So the count of the pages is the check, not the answer of
+the server. The terms that came with your key say what you may fetch with it; read them before an
+agent fetches many articles.
 
 **Test:** fetch an open-access Elsevier article you know by its DOI. The PDF has as many pages as
 the article, and its first page shows the right title.
