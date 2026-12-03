@@ -21,7 +21,9 @@ question.
 
 1. **Is there a note already?** Look for `<citekey>.md` in the literature lane before anything else.
 2. **Create it through the plugin, never by hand.** Add the item to the reference manager first if it
-   is not there, with its PDF in the same pass (an item without its PDF is not finished). Then let the
+   is not there, with its PDF in the same pass (an item without its PDF is not finished; where the
+   connector cannot attach an Elsevier article, `kit/tools/literature-stack.md`, part 7, has a route
+   through the publisher's API). Then let the
    notes plugin create the note (in the author's setup, ZotLit), named by the key Better BibTeX
    generated, and check that the file exists.
 3. **First import: the collections.** Read the item's collections, write them into `collections:` in
